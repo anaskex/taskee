@@ -23,12 +23,19 @@ defmodule TaskeeWeb.ProjectLive.FormComponent do
         <.input field={@form[:description]} type="text" label="Description" />
         <.input field={@form[:due_date]} type="date" label="Due date" />
         <.input field={@form[:owner_id]} type="hidden" value={@current_user_id} />
+        <% IO.inspect(@scope, label: "scope") %>
         <:actions>
           <.button phx-disable-with="Saving...">Save Project</.button>
         </:actions>
       </.simple_form>
     </div>
     """
+  end
+
+  def mount(_params, _session, socket) do
+    IO.inspect(socket)
+    socket = assign(socket, :count, 0)
+    {:ok, socket}
   end
 
   @impl true

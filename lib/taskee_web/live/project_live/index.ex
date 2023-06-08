@@ -22,7 +22,9 @@ defmodule TaskeeWeb.ProjectLive.Index do
   end
 
   defp apply_action(socket, :new, _params) do
+    # IO.inspect(socket.assigns)
     socket
+    # |> IO.inspect()
     |> assign(:page_title, "New Project")
     |> assign(:project, %Project{})
     |> assign(:current_user_id, socket.assigns.current_user.id)
